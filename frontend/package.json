@@ -48,7 +48,7 @@
     "fontkit": "2.0.4",
     "postcss": "^8.5.29",
     "tailwindcss": "^3.4.12",
-    "typescript": "^5",
+    "typescript": "^7",
     "vitest": "4.1.12"
   }
 }
