@@ -1,6 +1,6 @@
 # Plano de Evolução — Simulacao-Estrategica-de-Decisao-Empresarial
 
-> Documento vivo, revisado semanalmente. Última revisão: 2026-11-30.
+> Documento vivo, revisado semanalmente. Última revisão: 2026-12-07.
 > Regra central: nenhuma mudança entra sem estar ligada a um objetivo desta página e sem manter ou melhorar as métricas da seção 2.
 
 ## 1. Identidade do projeto
@@ -8,7 +8,7 @@
 - **Propósito:** "Business Decision Simulator": simulador web em que quem avalia o portfólio ajusta preço, custos, equipe, juros, impostos e demanda e vê lucro, caixa, risco e projeção de 12 meses recalculados no navegador.
 - **Tipo:** web app estático (Next.js, página única) + API FastAPI de referência não publicada, usada para paridade do motor.
 - **Stack:**
-  - frontend: Next.js 16.4.6 (App Router), React 19.3.1, TypeScript ^5 (5.9.3 instalado, strict), Tailwind CSS 3.4.19, Recharts ^3.7.0 (3.11.3 no lock), `lucide-react` 1.84.0, clsx; testes com Vitest 4.1.12 + coverage-v8, Playwright 1.65.1 + `@axe-core/playwright` 4.14.1; ESLint 9 com `eslint-config-next` 16.4.6 (`typescript-eslint` 8.73.0 no lock); fonte IBM Plex Sans self-hosted via `next/font/local` a partir de `@fontsource/ibm-plex-sans` 5.3.0; `@types/node` ^24; Node 24.x (`engines`, `.nvmrc`);
+  - frontend: Next.js 16.5.0 (App Router), React 19.3.1, TypeScript ^5 (5.9.3 instalado, strict), Tailwind CSS 3.4.19, Recharts ^3.7.0 (3.11.3 no lock), `lucide-react` 1.84.0, clsx; testes com Vitest 4.1.12 + coverage-v8, Playwright 1.65.1 + `@axe-core/playwright` 4.14.1; ESLint 9 com `eslint-config-next` 16.5.0 (`typescript-eslint` 8.73.0 no lock); fonte IBM Plex Sans self-hosted via `next/font/local` a partir de `@fontsource/ibm-plex-sans` 5.3.0; `@types/node` ^24; Node 24.x (`engines`, `.nvmrc`);
   - backend: Python 3.12 (`.python-version`), FastAPI 0.165.0, uvicorn 0.55.0, Pydantic 2.14.4, pydantic-settings 2.16.3; dev: pytest 9.2.0, pytest-cov 7.1.0, httpx2 2.16.2, ruff 0.17.6.
 - **Gerenciador de pacotes:** npm (`frontend/package-lock.json`); pip com `requirements*.txt` fixados (sem lock de hashes).
 - **Deploy:** Vercel, projeto `simulacao-estrategica-decisao`, Root Directory `frontend`, preset Next.js, Node 24.x, sem env vars; produção em https://simulacao-estrategica-decisao.vercel.app. CI do GitHub só sob demanda (`workflow_dispatch`) desde 2026-11-06, por decisão FinOps do dono. Backend sem deploy (ADR 0001).
@@ -25,17 +25,18 @@
 
 | Verificação | Comando | Resultado | Data |
 | --- | --- | --- | --- |
-| Instalação | `npm ci` · `python3.12 -m venv .venv && pip install -r requirements-dev.txt` | PASS / PASS (aviso `EBADENGINE`: ambiente em Node 22.23.5, projeto exige 24.x) | 2026-11-30 |
-| Lint | `npm run lint` · `ruff check .` · `ruff format --check .` | PASS · PASS · PASS (15 arquivos) | 2026-11-30 |
-| Typecheck | `npm run typecheck` | PASS | 2026-11-30 |
-| Testes | `npm test` · `python -m pytest -p no:cacheprovider` | 69 passando / 0 falhando · 44 passando / 0 falhando (também com `-W error::DeprecationWarning`) | 2026-11-30 |
-| Cobertura | `npm test` (v8, escopo `src/lib`) · `pytest --cov=app --cov-fail-under=90` (gate no CI) | linhas 100% · statements 100% · branches 100% · funções 100% · backend: 99,29% | 2026-11-30 |
-| Testes e2e | `npm run test:e2e` | Local: PASS, 21/21 (Google Chrome do sistema via `channel: "chrome"` em config temporária, removida após o uso, sobre `next build` padrão) | 2026-11-30 |
-| Build | `npm run build` | PASS (`next build` padrão, Turbopack, Next.js 16.4.6) | 2026-11-30 |
-| Vulnerabilidades (audit) | `npm audit` · `pip-audit -r requirements.txt` | 0 critical / 0 high / 0 moderate · Python: 0 | 2026-11-30 |
-| CI no GitHub | API do GitHub (Actions) | workflow `CI` só sob demanda; nenhum run manual no ciclo (verificado pela API em 2026-11-30) | 2026-11-30 |
+| Instalação | `npm ci` · `python3.12 -m venv .venv && pip install -r requirements-dev.txt` | PASS / PASS (aviso `EBADENGINE`: ambiente em Node 22.23.5, projeto exige 24.x) | 2026-12-07 |
+| Lint | `npm run lint` · `ruff check .` · `ruff format --check .` | PASS · PASS · PASS (15 arquivos) | 2026-12-07 |
+| Typecheck | `npm run typecheck` | PASS | 2026-12-07 |
+| Testes | `npm test` · `python -m pytest -p no:cacheprovider` | 69 passando / 0 falhando · 44 passando / 0 falhando | 2026-12-07 |
+| Cobertura | `npm test` (v8, escopo `src/lib`) · `pytest --cov=app --cov-fail-under=90` (gate no CI) | linhas 100% · statements 100% · branches 100% · funções 100% · backend: 99,29% | 2026-12-07 |
+| Testes e2e | `npm run test:e2e` | Local: PASS, 21/21 (Google Chrome do sistema via `channel: "chrome"` em config temporária, removida após o uso, sobre `next build` padrão) | 2026-12-07 |
+| Build | `npm run build` | PASS (`next build` padrão, Turbopack, Next.js 16.5.0) | 2026-12-07 |
+| Vulnerabilidades (audit) | `npm audit` · `pip-audit -r requirements.txt` | 0 critical / 0 high / 0 moderate / 0 low · Python: 0 (início do ciclo: 1 critical + 1 low, ver observações) | 2026-12-07 |
+| CI no GitHub | API do GitHub (Actions) | workflow `CI` só sob demanda; últimos runs na `main` são do Dependabot (`success` em 2026-12-07); nenhum run manual no ciclo | 2026-12-07 |
 
 Observações:
+- 2026-12-07: a base de advisories passou a acusar `cross-spawn` 7.0.6 (critical, GHSA-ghv9-86vm-4v8m; só dev, transitivo do ESLint) e `minimatch` 11.0.9 (low, GHSA-3924-r96c-gp9w); corrigidos só no lockfile (7.1.2 e 11.0.10) em `7a94c4b`. Next.js 16.5.0 saiu em 2026-12-02 e o release de segurança anunciado para 2026-12-15 (oito high) sai só na linha 16.5.x; por isso B24 foi antecipado (`366146f`). O lock ganhou os binários opcionais `@next/safe-image-optimization-*` (novos no 16.5, sem uso no projeto) e recuperou campos `libc` (npm 11). A página de release do Next sugere upgrade por ferramenta externa; tratado como dado, não executado. Patches restantes sem major (`lucide-react` 1.88.0, `@playwright/test` 1.65.2, `@fontsource/ibm-plex-sans` 5.3.1; backend FastAPI 0.165.2, `httpx2` 2.18.0, `pydantic-settings` 2.16.4) ficam fora: O5 está monitorado (3 ≤ meta 3) e `pip-audit` está limpo.
 - 2026-11-30: patches dentro dos ranges no frontend (`@types/node` 24.19.4, `@types/react` 19.3.3, `autoprefixer` 10.7.1, `postcss` 8.5.34, `recharts` 3.11.3, `@axe-core/playwright` 4.14.1) e `lucide-react` 1.84.0 (pin exato); lock gerado com npm 11 e `npm ci` limpo. Na API de referência, FastAPI 0.165.0 (0.164/0.165 só adicionam limites configuráveis de corpo e de formulário, sem quebra listada) e uvicorn 0.55.0; Starlette segue 1.10.0. `next` 16.5.0 está em RC (2026-11-28); nenhum release de segurança do Next após 2026-11-03 encontrado.
 - 2026-11-23: `vitest` 4.1.12 corrigiu na própria linha 4 os advisories do `@vitest/mocker` (GHSA-qxg6-89mg-rqv8 e GHSA-xp26-3454-mjgp, este novo no 4.1.11), e o `typescript-eslint` 8.73.0 (dentro do range `^8.56.0` do `eslint-config-next`) passou a usar `minimatch` 11; o `npm audit` foi de 10 moderados a 0 sem nenhuma major. O `npm` 10.9.9 do ambiente falhou ao resolver o peer set do `vitest` (`Cannot read properties of null (reading 'edgesOut')`); a árvore foi resolvida com `npm` 11 e o lock normalizado com `npm install`; `npm ci` limpo e suíte verdes depois disso. O lock perdeu campos `libc` dos binários opcionais do `rolldown` (efeito do npm, sem mudança de versão).
 - 2026-11-16: o `eslint` 10.15.0 já usa `minimatch` 11, mas este projeto está no ESLint 9 (fim de vida); fechar os moderates de `minimatch` passa a depender só da decisão sobre o ESLint 10 (seção 9). `next` 16.4.6 (2026-11-09) e outros patches ficaram para B19.
@@ -61,11 +62,11 @@ Observações:
 
 | # | Eixo | Objetivo | Métrica | Baseline | Meta | Prioridade | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| O1 | Funcionamento | CI e produção verdes com Next corrigido | `npm audit --omit=dev` critical; execuções verdes na `main` | 1 critical; CI previsto vermelho no próximo run | 0 critical; 4 semanas de CI verde | P0 | ativo (0 critical; com o CI sob demanda, a métrica de 4 semanas precisa ser redefinida, ver seção 9) |
+| O1 | Funcionamento | CI e produção verdes com Next corrigido | `npm audit --omit=dev` critical; execuções verdes na `main` | 1 critical; CI previsto vermelho no próximo run | 0 critical; 4 semanas de CI verde | P0 | ativo (2026-12-07: 0 critical; Next na linha 16.5 para receber o patch de 2026-12-15; com o CI sob demanda, a métrica de 4 semanas precisa ser redefinida, ver seção 9) |
 | O2 | Cobertura de testes | Medir e manter cobertura do backend e da camada de UI | cobertura de linhas `backend/app` · branches `src/lib` | não medido · 96% | ≥ 90% · 100% | P2 | monitorado (2026-11-23: branches 100% em `src/lib` com B21; backend 99,29% com gate) |
-| O3 | Segurança | Zerar high/critical da árvore completa e reduzir moderates | `npm audit` (critical/high/moderate) | 1 / 1 / 6 | 0 / 0 / ≤ 2 (só Tailwind 3, se a migração não for aprovada) | P1 | monitorado (2026-11-23: 0 / 0 / 0 com B20, sem major) |
+| O3 | Segurança | Zerar high/critical da árvore completa e reduzir moderates | `npm audit` (critical/high/moderate) | 1 / 1 / 6 | 0 / 0 / ≤ 2 (só Tailwind 3, se a migração não for aprovada) | P1 | monitorado (2026-12-07: critical novo do `cross-spawn` corrigido no mesmo dia em `7a94c4b`; 0 / 0 / 0) |
 | O4 | Performance | Lighthouse mobile em produção registrado | Perf / A11y / BP / SEO | não medido neste ciclo | ≥ 90 / ≥ 95 / ≥ 95 / ≥ 95 | P2 | ativo |
-| O5 | Qualidade/Manutenibilidade | Reduzir drift de dependências | pacotes com versão nova sem major (`npm outdated`) | 11 | ≤ 3 | P2 | monitorado (2026-11-30: `npm outdated` só com majors, 0 sem major, após B23) |
+| O5 | Qualidade/Manutenibilidade | Reduzir drift de dependências | pacotes com versão nova sem major (`npm outdated`) | 11 | ≤ 3 | P2 | monitorado (2026-12-07: 3 sem major, dentro da meta) |
 | O6 | Dados/UX | Primeira visita com cenário plausível | lucro mensal e risco no cenário default | −R$ 1.640/mês, risco 100/100 (pendências v4) | lucro > 0 em ≥ 10 de 12 meses, risco ≤ 50/100 | P1 | ativo |
 
 ## 5. Guardrails
@@ -105,13 +106,19 @@ Observações:
 - [x] **B21 (P2, O2)** (2026-11-23, `75ade58`) Cobrir o ramo não finito de `parseDecimal` (estouro para `Infinity`) — branches 100% em `src/lib`.
 - [x] **B22 (P3, O1)** (2026-11-30, `463de65`; junto: uvicorn 0.55.0) Avaliar FastAPI 0.163.1 → 0.165.x na API de referência (minors 0.x) — 44 testes, paridade e `-W error::DeprecationWarning` verdes; notas de versão revisadas.
 - [x] **B23 (P2, O5)** (2026-11-30, `f1c0152`; e2e 21/21) Patches/minors dentro dos ranges no frontend (`@types/node`, `@types/react`, `autoprefixer`, `postcss`, `recharts`, `@axe-core/playwright` 4.14.1, `lucide-react` 1.84.0) — `npm outdated` só com majors; suíte completa e e2e verdes.
-- [ ] **B24 (P3, O1)** Avaliar Next.js 16.5 quando sair a versão estável (RC em 2026-11-28) — lint, typecheck, test, build e e2e verdes; notas de versão revisadas; `eslint-config-next` no mesmo pin.
+- [x] **B24 (P3 → P1, O1)** (2026-12-07, `366146f`; 16.5.0 estável de 2026-12-02; e2e 21/21; antecipado porque o patch de segurança de 2026-12-15 só sai na 16.5.x) Avaliar Next.js 16.5 quando sair a versão estável (RC em 2026-11-28) — lint, typecheck, test, build e e2e verdes; notas de versão revisadas; `eslint-config-next` no mesmo pin.
+- [x] **B26 (P0, O3)** (2026-12-07, `7a94c4b`) Atualizar `cross-spawn` (GHSA-ghv9-86vm-4v8m, critical, só dev) e `minimatch` (GHSA-3924-r96c-gp9w, low) no lockfile — `npm audit` 0.
+- [ ] **B25 (P1, O1/O3)** Aplicar o patch do release de segurança do Next.js previsto para 2026-12-15 (linha 16.5.x; 8 high, 1 medium, 1 low anunciados) em `next` e `eslint-config-next` — `npm audit` sem achados do `next`; suíte completa e e2e verdes.
 - [ ] **B12 (P3, O6)** Comparar dois cenários lado a lado (ver F1) — diferença de lucro/risco calculada pelo mesmo motor; teste unitário e e2e; URL compartilhável com os dois cenários.
 
 ## 7. Radar técnico
 
 | Data | Item | Fonte | Veredito (adotar / avaliar / descartar) | Motivo |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 | Next.js 16.5.0 (builds Turbopack mais rápidos, GC do cache em disco ligado por padrão, `imgOptSafeMode` experimental) | https://nextjs.org/blog/next-16-5 | adotado (`366146f`) | Minor sem quebra para o app estático; pré-requisito do patch de segurança de dezembro (O1). |
+| 2026-12-07 | Release de segurança do Next.js agendado para 2026-12-15 (8 high, 1 medium, 1 low), só na linha 16.5.x | https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026 | adotar (B25) | Aplicar o patch no ciclo seguinte à publicação. |
+| 2026-12-07 | `cross-spawn` 7.1.x (GHSA-ghv9-86vm-4v8m e correlatos) / `minimatch` 11.0.10 (GHSA-3924-r96c-gp9w) | https://github.com/advisories/GHSA-ghv9-86vm-4v8m | adotado (`7a94c4b`) | Critical novo na árvore de dev; correção só no lockfile (O3). |
+| 2026-12-07 | FastAPI 0.165.2 / `httpx2` 2.18.0 / `pydantic-settings` 2.16.4 | https://fastapi.tiangolo.com/release-notes/ | monitorar | `pip-audit` limpo; sem objetivo ativo que justifique a troca. |
 | 2026-11-30 | FastAPI 0.165.0 / 0.164.0 (limites configuráveis de corpo e formulário) | https://fastapi.tiangolo.com/release-notes/ | adotado (`463de65`) | Só features, sem quebra listada; 44 testes e paridade verdes. |
 | 2026-11-30 | Next.js 16.5.0-rc.0 | https://www.npmjs.com/package/next?activeTab=versions | avaliar (B24) | Ainda RC; aguardar estável. |
 | 2026-11-30 | Release de segurança do Next.js de novembro (último: 2026-11-03) | https://nextjs.org/blog/november-2026-security-release | monitorar | Projeto já em 16.4.6, posterior ao patch 16.4.5. |
@@ -171,3 +178,4 @@ Observações:
 | 2026-11-16 | Suíte verde; CI sob demanda, sem run; Dependabot de segurança para `minimatch` falhou (exige ESLint 10); nenhuma feature aprovada, F1 exige UI nova e segue proposta | `3821097` ci (SHA + Dependabot, B11), `5311b87` chore (react 19.3.1, B17), `5ef5005` chore (FastAPI 0.163.1, B18); docs | testes 68 + 44 mantidos; cobertura 96% branches / 99,29% backend mantida; e2e 21/21; audit 0 / 0 / 11 mantido; outdated 8 → 14 (novas versões externas) | B19; ESLint 10 e B2/B4/B5 aguardam o dono |
 | 2026-11-23 | Suíte verde; CI sob demanda, sem run (Dependabot `success`); vitest 4.1.12 e `typescript-eslint` 8.73 permitiram fechar os moderados sem major; npm 10.9.9 falhou no peer set do vitest (resolvido com npm 11); nenhuma feature aprovada, F1 segue proposta | `8272a88` fix (audit 0, B20), `50b6109` chore (next 16.4.6, B19), `4d04166` chore (patches backend, B19), `75ade58` test (B21); docs | testes 68 → 69 + 44; branches `src/lib` 96% → 100%; backend 99,29% mantido; e2e 21/21; audit 0 / 0 / 10 (medido hoje; 11 na revisão anterior) → 0 / 0 / 0; outdated 14 → 7 (só majors); O2, O3 e O5 → monitorado | B22; ESLint 10, B2/B4/B5 e meta de O1 aguardam o dono |
 | 2026-11-30 | Suíte igual à baseline; CI sob demanda, sem run manual; nenhum release de segurança novo do Next; nenhuma feature aprovada, F1 segue proposta | `463de65` chore (FastAPI 0.165.0, B22), `f1c0152` chore (patches frontend, B23); docs | testes 69 + 44 mantidos; cobertura 100% / 99,29% mantida; e2e 21/21; audit 0 / 0 / 0 mantido; outdated sem major 6 → 0 | B24 (Next 16.5 estável); ESLint 10, B2/B4/B5 e meta de O1 aguardam o dono |
+| 2026-12-07 | Suíte igual à baseline; 1 critical + 1 low novos na árvore de dev (base de advisories); Next 16.5.0 estável e release de segurança de 2026-12-15 anunciado só para a 16.5.x; CI sob demanda, sem run manual (Dependabot `success`); nenhuma feature aprovada, F1 segue proposta (UI nova, fora do limite deste ciclo) | `7a94c4b` fix (cross-spawn/minimatch, B26), `366146f` chore (next 16.5.0, B24); docs | testes 69 + 44 mantidos; cobertura 100% / 99,29% mantida; e2e 21/21; audit 1 critical / 1 low → 0; outdated sem major 3 (meta ≤ 3) | B25 (patch de segurança do Next em 2026-12-15); ESLint 10, B2/B4/B5 e meta de O1 aguardam o dono |
