@@ -18,6 +18,7 @@ import { type InputKey, simulationInputLimits } from "@/lib/simulation/limits";
 
 import { useSimulationState } from "../hooks/useSimulationState";
 import { KpiCard } from "./KpiCard";
+import { ScenarioComparison } from "./ScenarioComparison";
 import type { ChartPoint } from "./SimulationChart";
 import { type FieldDisplay, VariableSlider } from "./VariableSlider";
 
@@ -161,7 +162,8 @@ function chartHeadline(profits: number[]) {
 }
 
 export function Simulator() {
-  const { variables, result, months, updateVariable } = useSimulationState();
+  const { variables, result, months, updateVariable, baseResult, pinBase, clearBase } =
+    useSimulationState();
 
   const labels = result.revenue_series.map((_, index) =>
     months ? formatMonthShort(months[index]) : `Mês ${index + 1}`
@@ -289,6 +291,13 @@ export function Simulator() {
             </div>
           </dl>
         </div>
+
+        <ScenarioComparison
+          result={result}
+          baseResult={baseResult}
+          onPin={pinBase}
+          onClear={clearBase}
+        />
 
         <figure className="mt-4 rounded-card border border-line bg-surface p-5 lg:p-6">
           <figcaption>

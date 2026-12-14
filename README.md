@@ -15,6 +15,7 @@ Simulador web de decisões de negócio: ajuste preço, custos, equipe, juros, im
 - **Um modelo só:** KPIs e projeção usam a mesma demanda efetiva (demanda × efeito do preço). O lucro mensal é o primeiro mês projetado e o lucro anual é a soma dos próximos 12 meses.
 - **Entradas tolerantes a erro:** campo vazio ou texto inválido mostram erro inline e mantêm o último resultado; valores fora da faixa são limitados aos extremos; aceita vírgula decimal.
 - **Cenário compartilhável:** os valores alterados vão para o endereço da página (`?price=150&demand=2000`); abrir o link restaura o cenário, e valores inválidos são descartados ou limitados.
+- **Comparação com uma base:** "Fixar cenário atual como base" guarda o cenário; ao ajustar as premissas, a tabela mostra lucro mensal, lucro anual, caixa e risco da base e do atual, com a diferença calculada pelo mesmo motor. A base vai junto no link (`base=1` e os valores alterados com prefixo `base_`).
 - **Premissas à vista:** salário por pessoa, dívida, capital de giro, depreciação, efeito do preço e sazonalidade aparecem na página.
 - **Acessível:** labels visíveis, foco visível, gráfico com tabela alternativa e sem animação com `prefers-reduced-motion`. O axe roda em 320, 768 e 1280 px no CI.
 

@@ -198,3 +198,46 @@ test("downloads the projection as a pt-BR csv", async ({ page }) => {
   expect(lines.length).toBeGreaterThan(1);
   expect(lines[1]).toMatch(/^\d{4}-\d{2};-?\d+,\d{2};-?\d+,\d{2}$/);
 });
+
+test("compares the current scenario with a pinned baseline and shares both", async ({ page }) => {
+  await page.goto("/");
+  const comparison = page.getByRole("region", { name: "Comparar com uma base" });
+  await comparison.getByRole("button", { name: "Fixar cenário atual como base" }).click();
+
+  const table = comparison.getByRole("table", { name: /comparado com a base/ });
+  const deltaCell = (label: string) =>
+    table.getByRole("row", { name: new RegExp(`^${label}`) }).getByRole("cell").last();
+  await expect(deltaCell("Lucro mensal")).toHaveText(/^R\$\s0$/);
+
+  const demand = page.getByRole("textbox", { name: "Demanda mensal", exact: true });
+  await demand.fill("2600");
+  await demand.blur();
+
+  await expect(deltaCell("Lucro mensal")).toHaveText(/^\+R\$\s[\d.]+\s\(melhor\)$/);
+  await expect(deltaCell("Índice de risco")).toHaveText(/^-\d+ pts \(melhor\)$/);
+  await expect(page).toHaveURL(/\?demand=2600&base=1$/);
+
+  await page.reload();
+  await expect(deltaCell("Lucro mensal")).toHaveText(/^\+R\$/);
+
+  await comparison.getByRole("button", { name: "Remover comparação" }).click();
+  await expect(table).toHaveCount(0);
+  await expect(page).toHaveURL(/\?demand=2600$/);
+});
+
+test("an open comparison fits 320px without axe violations", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/?demand=2600&base=1");
+  await expect(page.getByRole("table", { name: /comparado com a base/ })).toBeVisible();
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  const blocking = results.violations.filter(
+    (violation) => violation.impact === "serious" || violation.impact === "critical",
+  );
+  expect(blocking.map((violation) => violation.id)).toEqual([]);
+});
